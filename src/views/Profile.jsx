@@ -24,14 +24,23 @@ const Profile = () => {
   }, []);
 
   return (
-    <>
-      <h2>{user.username}</h2>
-      <ul>
-        <li>Registered: {user.created_at}</li>
-        <li>Email: {user.email}</li>
-        <li>User level: {user.level_name}</li>
-      </ul>
-    </>
+    <div className="flex flex-col items-center gap-4">
+      <h2 className="text-2xl font-bold text-indigo-300">{user.username}</h2>
+
+      <div className="w-full max-w-sm rounded-2xl bg-amber-50 p-6 text-black shadow-lg">
+        <ul className="space-y-3">
+          <li>
+            <strong>Registered:</strong> {user.created_at}
+          </li>
+          <li>
+            <strong>Email:</strong> {user.email}
+          </li>
+          <li>
+            <strong>User level:</strong> {user.level_name}
+          </li>
+        </ul>
+      </div>
+    </div>
   );
 };
 
