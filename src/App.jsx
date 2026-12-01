@@ -8,6 +8,8 @@ import Login from './views/Login';
 import Logout from './views/Logout';
 import {UserProvider} from './contexts/UserContext';
 import ProtectedRoute from './components/ProtectedRoute';
+import Modify from './views/Modify';
+import Demo from './views/Demo';
 
 const App = () => {
   return (
@@ -20,6 +22,8 @@ const App = () => {
             <Route path="/single" element={<Single />} />
             <Route path="/login" element={<Login />} />
             <Route path="/logout" element={<Logout />} />
+            <Route path="/demo" element={<Demo />} />
+            <Route path="/modify" element={<Modify />} />
             <Route
               path="/profile"
               element={
