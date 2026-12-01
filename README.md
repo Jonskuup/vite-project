@@ -14,6 +14,8 @@ Open [Context](https://users.metropolia.fi/~johanph/context/) to view it in the 
 
 Open [Upload](https://users.metropolia.fi/~johanph/upload/) to view it in the browser.
 
+Open [Tailwind](https://users.metropolia.fi/~johanph/tailwind/) to view it in the browser.
+
 ---
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
