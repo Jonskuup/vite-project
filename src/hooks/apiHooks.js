@@ -1,8 +1,8 @@
-import {useEffect, useState} from 'react';
+import {useState, useEffect} from 'react';
 import {fetchData} from '../utils/fetchData';
 
-const MEDIA_API = import.meta.env.VITE_MEDIA_API + '/media';
-const AUTH_API = import.meta.env.VITE_AUTH_API + '/users';
+const MEDIA_API = import.meta.env.VITE_MEDIA_API;
+const AUTH_API = import.meta.env.VITE_AUTH_API;
 const UPLOAD_API = import.meta.env.VITE_UPLOAD_SERVER;
 
 /**
@@ -17,14 +17,16 @@ const useMedia = (loadMedia = true) => {
     const getMedia = async () => {
       // 1. haetaan ensin pelkkä mediadata
       // const mediaFiles = await fetchData(MEDIA_API + '/media?limit=' + limit);
-      const mediaFiles = await fetchData(MEDIA_API);
+      const mediaFiles = await fetchData(MEDIA_API + '/media');
       // 2. lisätään jokaiselle mediatiedostolle username ominaisuus hakemalla
       // fetchillä auth apista jokaisen mediatiedoston omistaja user_id:n perusteella
       // yksi kerrallaan. Kun kaikki pyynnöt ovat valmistuneet, promise.all() kaikkien pyyntöjen
       // tulokset yhtenä taulukkona
       const mediaFilesWithUsernames = await Promise.all(
         mediaFiles.map(async (mediaFile) => {
-          const user = await fetchData(`${AUTH_API}/${mediaFile.user_id}`);
+          const user = await fetchData(
+            `${AUTH_API}/users/${mediaFile.user_id}`,
+          );
           return {...mediaFile, username: user.username};
         }),
       );
@@ -59,12 +61,12 @@ const useMedia = (loadMedia = true) => {
     };
 
     // TODO: return the data
-    const mediaResponse = await fetchData(MEDIA_API, fetchOptions);
+    const mediaResponse = await fetchData(MEDIA_API + '/media', fetchOptions);
     return mediaResponse;
   };
 
   const deleteMedia = async (mediaId, token) => {
-    return await fetchData(`${MEDIA_API}/${mediaId}`, {
+    return await fetchData(`${MEDIA_API}/media/${mediaId}`, {
       method: 'DELETE',
       headers: {
         Authorization: `Bearer ${token}`,
@@ -81,7 +83,10 @@ const useMedia = (loadMedia = true) => {
       body: JSON.stringify(inputs),
     };
 
-    return await fetchData(import.meta.env.VITE_MEDIA_API, options);
+    return await fetchData(
+      import.meta.env.VITE_MEDIA_API + '/media/' + id,
+      options,
+    );
   };
 
   return {mediaArray, postMedia, deleteMedia, modifyMedia};
@@ -92,12 +97,12 @@ const useMedia = (loadMedia = true) => {
  */
 const useUser = () => {
   const getUserInformation = async (userId) => {
-    const user = await fetchData(`${AUTH_API}/${userId}`);
+    const user = await fetchData(`${AUTH_API}/users/${userId}`);
     return user;
   };
 
   const getUserByToken = async (token) => {
-    const result = await fetchData(`${AUTH_API}/token`, {
+    const result = await fetchData(`${AUTH_API}/users/token`, {
       headers: {Authorization: 'Bearer ' + token},
     });
     return result.user;
@@ -111,7 +116,10 @@ const useUser = () => {
       },
       body: JSON.stringify(inputs),
     };
-    const registrationResult = await fetchData(`${AUTH_API}`, fetchOptions);
+    const registrationResult = await fetchData(
+      `${AUTH_API}/users`,
+      fetchOptions,
+    );
     return registrationResult;
   };
 

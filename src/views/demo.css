@@ -1,0 +1,10 @@
+.my-button {
+  background-color: rgb(111, 20, 102);
+  color: rgb(222, 222, 222);
+  padding: 10px;
+  border-radius: 10px;
+  transition: all 1s;
+}
+.my-button:hover {
+  background-color: pink;
+}

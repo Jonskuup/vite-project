@@ -25,6 +25,11 @@ const Layout = () => {
                 Home
               </NavLink>
             </li>
+            <li>
+              <NavLink className={navLinkStyle} to="/demo">
+                Demo
+              </NavLink>
+            </li>
             {user ? (
               <>
                 <li>
